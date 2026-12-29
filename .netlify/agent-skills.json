@@ -1,0 +1,24 @@
+{
+  "checkedAt": 1798556416965,
+  "knownSkills": [
+    "netlify-access-control",
+    "netlify-agent-runner",
+    "netlify-ai-gateway",
+    "netlify-blobs",
+    "netlify-caching",
+    "netlify-cli-and-deploy",
+    "netlify-config",
+    "netlify-database",
+    "netlify-db",
+    "netlify-deploy",
+    "netlify-edge-functions",
+    "netlify-forms",
+    "netlify-frameworks",
+    "netlify-functions",
+    "netlify-identity",
+    "netlify-image-cdn",
+    "netlify-mcp-servers",
+    "netlify-server"
+  ],
+  "etag": "W/\"eada8b0a6f5837d5db28e5a484568e9a-ssl\""
+}

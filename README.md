@@ -1,19 +1,20 @@
 # Since 26 November — Somewhere Along the Way
 
-A vintage-aesthetic static keepsake website chronicling our story from **26 November** onward.
+A vintage-aesthetic keepsake website chronicling our story from **26 November** onward.
 
-## Local Preview
+## Development & Build
 
 ```bash
-python -m http.server 8080
+npm install
+npm run dev      # Start local Vite dev server
+npm run build    # Build production bundle into dist/
+npm run preview  # Preview the production build locally
 ```
-
-Then open `http://localhost:8080` in your browser.
 
 ## Deployment
 
-This project is zero-build static HTML/CSS/JS and is preconfigured for:
+Preconfigured with a Vite production build (`dist/`) for:
 
-- **GitHub Pages**: Includes `.nojekyll` and `.github/workflows/deploy.yml`. Enable **Settings → Pages → Source: GitHub Actions** and push to `main`.
-- **Vercel**: Includes `vercel.json` — import the repository in Vercel and deploy with default settings.
-- **Netlify**: Includes `netlify.toml` — connect the repository or drag-and-drop the folder in Netlify.
+- **GitHub Pages**: Includes `.github/workflows/deploy.yml` (runs `npm ci && npm run build` and deploys `dist/`). Enable **Settings → Pages → Source: GitHub Actions** and push to `main`.
+- **Vercel**: Includes `vercel.json` (`npm run build` → `dist`).
+- **Netlify**: Includes `netlify.toml` (`npm run build` → `dist`).

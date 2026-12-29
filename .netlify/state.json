@@ -1,0 +1,11 @@
+{
+	"agentMcpSetup": {
+		"project": {
+			"vscode": {
+				"url": "https://mcp.netlify.com/mcp",
+				"choice": "accepted"
+			}
+		}
+	},
+	"siteId": "98236ba8-5ad4-427d-afed-876521b0a753"
+}

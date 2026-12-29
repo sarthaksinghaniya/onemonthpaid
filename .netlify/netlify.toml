@@ -1,0 +1,30 @@
+functionsDirectory = "C:\\Users\\LOQ\\Desktop\\shawarma\\netlify\\functions"
+functionsDirectoryOrigin = "ui"
+plugins = []
+headers = []
+redirects = []
+
+[functions]
+
+[functions."*"]
+
+[build]
+publish = "C:\\Users\\LOQ\\Desktop\\shawarma"
+publishOrigin = "config"
+commandOrigin = "ui"
+command = "# no build command"
+functions = "C:\\Users\\LOQ\\Desktop\\shawarma\\netlify\\functions"
+
+[build.environment]
+
+[build.processing]
+
+[build.processing.css]
+
+[build.processing.html]
+
+[build.processing.images]
+
+[build.processing.js]
+
+[build.services]
