@@ -7,23 +7,52 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Special+Elite&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Special+Elite&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Subtle paper grain & vignette overlay -->
+  <!-- Ambient floating dust motes & paper textures -->
+  <canvas id="dust-canvas" class="dust-canvas" aria-hidden="true"></canvas>
   <div class="paper-grain" aria-hidden="true"></div>
   <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Reading progress & vintage bookmark nav (visible after opening) -->
+  <nav id="bookmark-nav" class="bookmark-nav is-hidden" aria-label="Chapter Navigation">
+    <div class="progress-track" aria-hidden="true">
+      <div id="reading-progress" class="progress-fill"></div>
+    </div>
+    <div class="bookmark-links">
+      <a href="#hero" class="bookmark-link">Prologue</a>
+      <a href="#ch-1" class="bookmark-link">26 Nov</a>
+      <a href="#ch-2" class="bookmark-link">30 Nov</a>
+      <a href="#ch-3" class="bookmark-link">3 Dec</a>
+      <a href="#ch-4" class="bookmark-link">8 Dec</a>
+      <a href="#poetry" class="bookmark-link bookmark-poem">The Poem</a>
+    </div>
+  </nav>
+
+  <!-- Floating Vintage Music-Box Toggle -->
+  <button
+    id="audio-toggle-btn"
+    class="audio-toggle is-hidden"
+    type="button"
+    aria-pressed="false"
+    title="Toggle soft vintage music-box melody"
+  >
+    <span class="audio-icon" aria-hidden="true">♪</span>
+    <span class="audio-label">Melody: Off</span>
+  </button>
 
   <!-- Opening Sealed Envelope Screen -->
   <section id="envelope-screen" class="envelope-screen" aria-label="Sealed Letter Introduction">
     <div class="envelope-wrapper">
       <div class="envelope-card" id="envelope-card">
-        <div class="envelope-flap"></div>
+        <div class="envelope-flap-3d" aria-hidden="true"></div>
+        <div class="envelope-airmail-border" aria-hidden="true"></div>
         <div class="envelope-body">
-          <p class="envelope-postmark">POSTMARK · 26 NOV</p>
+          <p class="envelope-postmark">POSTMARK · 26 NOV · 3:00 PM</p>
           <h1 class="envelope-title">A Little Story of Us</h1>
           <p class="envelope-subtitle">From the first message to somewhere along the way</p>
 
@@ -33,13 +62,14 @@
             type="button"
             aria-label="Break the wax seal to open the letter"
           >
+            <span class="wax-seal-ripple" aria-hidden="true"></span>
             <span class="wax-seal-inner">
               <span class="wax-seal-monogram">26·11</span>
               <span class="wax-seal-hint">Open</span>
             </span>
           </button>
 
-          <p class="envelope-instruction">Tap the wax seal to unfold</p>
+          <p class="envelope-instruction">Tap the wax seal to break &amp; unfold</p>
         </div>
       </div>
     </div>
@@ -48,16 +78,24 @@
   <!-- Main Keepsake Content -->
   <main id="keepsake-main" class="keepsake-main is-hidden">
     <!-- Hero Header -->
-    <header class="hero">
+    <header id="hero" class="hero">
       <div class="hero-ornament">✦ &nbsp; EST. 26 NOVEMBER &nbsp; ✦</div>
       <h1 class="hero-title">Our Story, Page by Page</h1>
       <p class="hero-lead">
         How a single afternoon text quietly turned into my favourite part of every day.
       </p>
+
+      <div class="hero-stats" aria-label="Story Highlights">
+        <div class="stat-pill"><span>26 Nov</span> · First Text</div>
+        <div class="stat-pill"><span>30 Nov</span> · Proposal</div>
+        <div class="stat-pill"><span>3 Dec</span> · Crush Coffee</div>
+        <div class="stat-pill"><span>8 Dec</span> · McDonald's</div>
+      </div>
+
       <div class="hero-divider" aria-hidden="true">
         <span></span><i class="divider-diamond">◆</i><span></span>
       </div>
-      <a href="#timeline" class="scroll-cue">Read the chapters ↓</a>
+      <a href="#timeline" class="scroll-cue">Begin reading ↓</a>
     </header>
 
     <!-- Vintage Timeline -->
@@ -65,11 +103,12 @@
       <div class="section-heading reveal">
         <span class="section-tag">Chronicle</span>
         <h2>The Chapters So Far</h2>
+        <p class="section-hint">Tap the Polaroids to flip them, or unfold the keepsake notes</p>
       </div>
 
       <div class="timeline-track">
         <!-- Chapter 1: 26 November, 3:00 PM -->
-        <article class="timeline-item timeline-left reveal">
+        <article id="ch-1" class="timeline-item timeline-left reveal">
           <div class="timeline-node" aria-hidden="true">I</div>
           <div class="memory-card telegram-card">
             <div class="stamp-badge">
@@ -82,14 +121,25 @@
               At 3:00 in the afternoon, he texted me for the very first time. Just a simple
               hello, and our conversations began—effortless, warm, and impossible to put down.
             </p>
-            <div class="telegram-strip">
-              <span class="typewriter-note">“...and just like that, we started talking.”</span>
+
+            <!-- Interactive Unfoldable Keepsake Note -->
+            <div class="keepsake-drawer">
+              <button class="drawer-toggle" type="button" aria-expanded="false">
+                <span>✉ Unfold 3:00 PM memory</span>
+                <span class="drawer-chevron" aria-hidden="true">+</span>
+              </button>
+              <div class="drawer-content" hidden>
+                <div class="mini-chat-vintage">
+                  <span class="mini-chat-time">26 Nov · 3:00 PM</span>
+                  <p class="mini-chat-msg">“The first ping that started endless late-night talks.”</p>
+                </div>
+              </div>
             </div>
           </div>
         </article>
 
         <!-- Chapter 2: 30 November, 8:30 PM -->
-        <article class="timeline-item timeline-right reveal">
+        <article id="ch-2" class="timeline-item timeline-right reveal">
           <div class="timeline-node" aria-hidden="true">II</div>
           <div class="memory-card letter-card">
             <div class="stamp-badge stamp-gold">
@@ -103,12 +153,23 @@
               that evening, <em>sab badhiya badhiya chal raha hai</em>—everything has felt
               effortlessly right.
             </p>
-            <div class="handwritten-margin">~ A quiet yes that changed everything ~</div>
+
+            <div class="keepsake-drawer">
+              <button class="drawer-toggle" type="button" aria-expanded="false">
+                <span>❦ Reveal margin note</span>
+                <span class="drawer-chevron" aria-hidden="true">+</span>
+              </button>
+              <div class="drawer-content" hidden>
+                <p class="handwritten-margin">
+                  ~ Four days from strangers to “us”, and sab badhiya badhiya chal raha hai ~
+                </p>
+              </div>
+            </div>
           </div>
         </article>
 
         <!-- Chapter 3: 3 December, Crush Coffee -->
-        <article class="timeline-item timeline-left reveal">
+        <article id="ch-3" class="timeline-item timeline-left reveal">
           <div class="timeline-node" aria-hidden="true">III</div>
           <div class="memory-card polaroid-card">
             <div class="tape tape-left" aria-hidden="true"></div>
@@ -120,19 +181,40 @@
             </div>
             <p class="card-kicker">Chapter III · Crush Coffee</p>
             <h3 class="card-title">First Time We Met</h3>
-            <div class="polaroid-frame">
-              <div class="polaroid-illustration" aria-hidden="true">
-                <!-- Vintage coffee cup SVG sketch -->
-                <svg viewBox="0 0 140 100" class="sketch-svg">
-                  <path d="M35 42 H95 V68 C95 82 82 90 65 90 C48 90 35 82 35 68 Z" fill="none" stroke="currentColor" stroke-width="2" />
-                  <path d="M95 48 C108 48 112 62 95 68" fill="none" stroke="currentColor" stroke-width="2" />
-                  <path d="M25 90 H105" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                  <path d="M52 30 Q48 20 55 12 M66 28 Q62 18 69 10 M80 30 Q76 20 83 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-                </svg>
-                <span class="sketch-label">Crush Coffee · 3 Dec</span>
+
+            <!-- Interactive 3D Flip Polaroid -->
+            <div class="polaroid-flipper" data-polaroid="crush-coffee">
+              <div class="polaroid-flip-inner" tabindex="0" role="button" aria-label="Flip Crush Coffee Polaroid to read the back">
+                <div class="polaroid-face polaroid-front">
+                  <div class="polaroid-media" data-photo-slot="crush-coffee">
+                    <div class="polaroid-illustration">
+                      <svg viewBox="0 0 140 100" class="sketch-svg">
+                        <path d="M35 42 H95 V68 C95 82 82 90 65 90 C48 90 35 82 35 68 Z" fill="none" stroke="currentColor" stroke-width="2" />
+                        <path d="M95 48 C108 48 112 62 95 68" fill="none" stroke="currentColor" stroke-width="2" />
+                        <path d="M25 90 H105" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        <path d="M52 30 Q48 20 55 12 M66 28 Q62 18 69 10 M80 30 Q76 20 83 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                      </svg>
+                      <span class="sketch-label">Crush Coffee · 3 Dec</span>
+                    </div>
+                  </div>
+                  <p class="polaroid-caption">Crush Coffee — maze aagye! <span class="flip-cue">↻ flip</span></p>
+                </div>
+
+                <div class="polaroid-face polaroid-back">
+                  <p class="back-date">03 December · Crush Coffee</p>
+                  <p class="back-note">
+                    “Seeing you in person for the first time after days of texting… nervous
+                    smiles, warm coffee, and honestly, maze aagye.”
+                  </p>
+                  <span class="flip-cue">↻ tap to flip back</span>
+                </div>
               </div>
-              <p class="polaroid-caption">Crush Coffee — maze aagye!</p>
+              <label class="upload-photo-btn">
+                <input type="file" accept="image/*" class="photo-input" data-target="crush-coffee" hidden />
+                <span>📷 Add your photo</span>
+              </label>
             </div>
+
             <p class="card-body">
               Finally meeting in person at Crush Coffee. Nervous smiles turning into easy
               laughter—and honestly, <em>maze aagye</em>.
@@ -141,7 +223,7 @@
         </article>
 
         <!-- Chapter 4: 8 December, McDonald's -->
-        <article class="timeline-item timeline-right reveal">
+        <article id="ch-4" class="timeline-item timeline-right reveal">
           <div class="timeline-node" aria-hidden="true">IV</div>
           <div class="memory-card polaroid-card">
             <div class="tape tape-left" aria-hidden="true"></div>
@@ -152,17 +234,38 @@
             </div>
             <p class="card-kicker">Chapter IV · Sweetest Memory</p>
             <h3 class="card-title">McDonald’s &amp; Our First Kiss</h3>
-            <div class="polaroid-frame">
-              <div class="polaroid-illustration" aria-hidden="true">
-                <!-- Vintage hearts & fries/table sketch -->
-                <svg viewBox="0 0 140 100" class="sketch-svg">
-                  <path d="M70 72 C70 72 42 54 42 36 C42 25 51 18 60 18 C66 18 70 22 70 26 C70 22 74 18 80 18 C89 18 98 25 98 36 C98 54 70 72 70 72 Z" fill="none" stroke="#8B3A3A" stroke-width="2" />
-                  <path d="M32 82 H108" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3" />
-                </svg>
-                <span class="sketch-label">McDonald's · 8 Dec</span>
+
+            <!-- Interactive 3D Flip Polaroid -->
+            <div class="polaroid-flipper" data-polaroid="mcdonalds">
+              <div class="polaroid-flip-inner" tabindex="0" role="button" aria-label="Flip McDonald's Polaroid to read the back">
+                <div class="polaroid-face polaroid-front">
+                  <div class="polaroid-media" data-photo-slot="mcdonalds">
+                    <div class="polaroid-illustration">
+                      <svg viewBox="0 0 140 100" class="sketch-svg">
+                        <path d="M70 72 C70 72 42 54 42 36 C42 25 51 18 60 18 C66 18 70 22 70 26 C70 22 74 18 80 18 C89 18 98 25 98 36 C98 54 70 72 70 72 Z" fill="none" stroke="#8B3A3A" stroke-width="2" />
+                        <path d="M32 82 H108" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3" />
+                      </svg>
+                      <span class="sketch-label">McDonald's · 8 Dec</span>
+                    </div>
+                  </div>
+                  <p class="polaroid-caption">Fed me &amp; kissed me here 😅 <span class="flip-cue">↻ flip</span></p>
+                </div>
+
+                <div class="polaroid-face polaroid-back">
+                  <p class="back-date">08 December · McDonald’s</p>
+                  <p class="back-note">
+                    “He fed me with his own hands and kissed me right there—the sweetest,
+                    most unforgettable little moment.”
+                  </p>
+                  <span class="flip-cue">↻ tap to flip back</span>
+                </div>
               </div>
-              <p class="polaroid-caption">Fed me with his hands &amp; kissed me here</p>
+              <label class="upload-photo-btn">
+                <input type="file" accept="image/*" class="photo-input" data-target="mcdonalds" hidden />
+                <span>📷 Add your photo</span>
+              </label>
             </div>
+
             <p class="card-body">
               We met again at McDonald’s. He fed me with his own hands, made me laugh over
               the simplest things, and kissed me there—a memory I’ll always keep tucked close.
@@ -184,9 +287,26 @@
           <p class="poem-eyebrow">A Poem Written For You</p>
           <h2 class="poem-title">Somewhere Along the Way</h2>
           <div class="poem-rule" aria-hidden="true">❦</div>
+
+          <!-- Interactive Poem Reading Mode Switcher -->
+          <div class="poem-mode-switch" role="group" aria-label="Poem reading mode">
+            <button id="mode-scroll-btn" class="mode-btn is-active" type="button">
+              Full Letter
+            </button>
+            <button id="mode-book-btn" class="mode-btn" type="button">
+              Page by Page
+            </button>
+          </div>
         </header>
 
-        <div class="poem-stanzas">
+        <!-- Page-by-page controls (hidden in scroll mode) -->
+        <div id="book-controls" class="book-controls" hidden>
+          <button id="prev-stanza-btn" class="book-nav-btn" type="button">← Previous</button>
+          <span id="stanza-counter" class="stanza-counter">Stanza 1 of 10</span>
+          <button id="next-stanza-btn" class="book-nav-btn" type="button">Next →</button>
+        </div>
+
+        <div id="poem-stanzas" class="poem-stanzas">
           <p class="stanza drop-cap reveal">
             Somewhere between the hellos and goodnights,<br />
             Between endless conversations and laughter at night,<br />
@@ -259,8 +379,13 @@
         </div>
 
         <footer class="poem-footer reveal">
-          <div class="poem-signature">Always yours,</div>
-          <p class="poem-date-note">Kept from 26 November &amp; beyond</p>
+          <button id="send-sparkle-btn" class="heart-keepsake-btn" type="button">
+            ♥ Keep this moment
+          </button>
+          <div class="poem-signature-wrap">
+            <div class="poem-signature">Always yours,</div>
+            <p class="poem-date-note">Kept from 26 November &amp; beyond</p>
+          </div>
         </footer>
       </article>
     </section>
