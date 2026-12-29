@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Since 26 November — Somewhere Along the Way</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Special+Elite&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle paper grain & vignette overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Opening Sealed Envelope Screen -->
+  <section id="envelope-screen" class="envelope-screen" aria-label="Sealed Letter Introduction">
+    <div class="envelope-wrapper">
+      <div class="envelope-card" id="envelope-card">
+        <div class="envelope-flap"></div>
+        <div class="envelope-body">
+          <p class="envelope-postmark">POSTMARK · 26 NOV</p>
+          <h1 class="envelope-title">A Little Story of Us</h1>
+          <p class="envelope-subtitle">From the first message to somewhere along the way</p>
+
+          <button
+            id="open-seal-btn"
+            class="wax-seal"
+            type="button"
+            aria-label="Break the wax seal to open the letter"
+          >
+            <span class="wax-seal-inner">
+              <span class="wax-seal-monogram">26·11</span>
+              <span class="wax-seal-hint">Open</span>
+            </span>
+          </button>
+
+          <p class="envelope-instruction">Tap the wax seal to unfold</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Keepsake Content -->
+  <main id="keepsake-main" class="keepsake-main is-hidden">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-ornament">✦ &nbsp; EST. 26 NOVEMBER &nbsp; ✦</div>
+      <h1 class="hero-title">Our Story, Page by Page</h1>
+      <p class="hero-lead">
+        How a single afternoon text quietly turned into my favourite part of every day.
+      </p>
+      <div class="hero-divider" aria-hidden="true">
+        <span></span><i class="divider-diamond">◆</i><span></span>
+      </div>
+      <a href="#timeline" class="scroll-cue">Read the chapters ↓</a>
+    </header>
+
+    <!-- Vintage Timeline -->
+    <section id="timeline" class="timeline-section" aria-label="Our Story Timeline">
+      <div class="section-heading reveal">
+        <span class="section-tag">Chronicle</span>
+        <h2>The Chapters So Far</h2>
+      </div>
+
+      <div class="timeline-track">
+        <!-- Chapter 1: 26 November, 3:00 PM -->
+        <article class="timeline-item timeline-left reveal">
+          <div class="timeline-node" aria-hidden="true">I</div>
+          <div class="memory-card telegram-card">
+            <div class="stamp-badge">
+              <span class="stamp-date">26 NOV</span>
+              <span class="stamp-time">3:00 PM</span>
+            </div>
+            <p class="card-kicker">Chapter I · The First Spark</p>
+            <h3 class="card-title">The First Text</h3>
+            <p class="card-body">
+              At 3:00 in the afternoon, he texted me for the very first time. Just a simple
+              hello, and our conversations began—effortless, warm, and impossible to put down.
+            </p>
+            <div class="telegram-strip">
+              <span class="typewriter-note">“...and just like that, we started talking.”</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Chapter 2: 30 November, 8:30 PM -->
+        <article class="timeline-item timeline-right reveal">
+          <div class="timeline-node" aria-hidden="true">II</div>
+          <div class="memory-card letter-card">
+            <div class="stamp-badge stamp-gold">
+              <span class="stamp-date">30 NOV</span>
+              <span class="stamp-time">8:30 PM</span>
+            </div>
+            <p class="card-kicker">Chapter II · Four Days Later</p>
+            <h3 class="card-title">He Proposed</h3>
+            <p class="card-body">
+              8:30 PM on 30 November—he didn’t wait for grand excuses, he proposed. And since
+              that evening, <em>sab badhiya badhiya chal raha hai</em>—everything has felt
+              effortlessly right.
+            </p>
+            <div class="handwritten-margin">~ A quiet yes that changed everything ~</div>
+          </div>
+        </article>
+
+        <!-- Chapter 3: 3 December, Crush Coffee -->
+        <article class="timeline-item timeline-left reveal">
+          <div class="timeline-node" aria-hidden="true">III</div>
+          <div class="memory-card polaroid-card">
+            <div class="tape tape-left" aria-hidden="true"></div>
+            <div class="tape tape-right" aria-hidden="true"></div>
+            <div class="coffee-ring" aria-hidden="true"></div>
+            <div class="stamp-badge">
+              <span class="stamp-date">03 DEC</span>
+              <span class="stamp-time">FIRST MEET</span>
+            </div>
+            <p class="card-kicker">Chapter III · Crush Coffee</p>
+            <h3 class="card-title">First Time We Met</h3>
+            <div class="polaroid-frame">
+              <div class="polaroid-illustration" aria-hidden="true">
+                <!-- Vintage coffee cup SVG sketch -->
+                <svg viewBox="0 0 140 100" class="sketch-svg">
+                  <path d="M35 42 H95 V68 C95 82 82 90 65 90 C48 90 35 82 35 68 Z" fill="none" stroke="currentColor" stroke-width="2" />
+                  <path d="M95 48 C108 48 112 62 95 68" fill="none" stroke="currentColor" stroke-width="2" />
+                  <path d="M25 90 H105" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  <path d="M52 30 Q48 20 55 12 M66 28 Q62 18 69 10 M80 30 Q76 20 83 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+                <span class="sketch-label">Crush Coffee · 3 Dec</span>
+              </div>
+              <p class="polaroid-caption">Crush Coffee — maze aagye!</p>
+            </div>
+            <p class="card-body">
+              Finally meeting in person at Crush Coffee. Nervous smiles turning into easy
+              laughter—and honestly, <em>maze aagye</em>.
+            </p>
+          </div>
+        </article>
+
+        <!-- Chapter 4: 8 December, McDonald's -->
+        <article class="timeline-item timeline-right reveal">
+          <div class="timeline-node" aria-hidden="true">IV</div>
+          <div class="memory-card polaroid-card">
+            <div class="tape tape-left" aria-hidden="true"></div>
+            <div class="tape tape-right" aria-hidden="true"></div>
+            <div class="stamp-badge stamp-burgundy">
+              <span class="stamp-date">08 DEC</span>
+              <span class="stamp-time">MACDONALD'S</span>
+            </div>
+            <p class="card-kicker">Chapter IV · Sweetest Memory</p>
+            <h3 class="card-title">McDonald’s &amp; Our First Kiss</h3>
+            <div class="polaroid-frame">
+              <div class="polaroid-illustration" aria-hidden="true">
+                <!-- Vintage hearts & fries/table sketch -->
+                <svg viewBox="0 0 140 100" class="sketch-svg">
+                  <path d="M70 72 C70 72 42 54 42 36 C42 25 51 18 60 18 C66 18 70 22 70 26 C70 22 74 18 80 18 C89 18 98 25 98 36 C98 54 70 72 70 72 Z" fill="none" stroke="#8B3A3A" stroke-width="2" />
+                  <path d="M32 82 H108" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3" />
+                </svg>
+                <span class="sketch-label">McDonald's · 8 Dec</span>
+              </div>
+              <p class="polaroid-caption">Fed me with his hands &amp; kissed me here</p>
+            </div>
+            <p class="card-body">
+              We met again at McDonald’s. He fed me with his own hands, made me laugh over
+              the simplest things, and kissed me there—a memory I’ll always keep tucked close.
+            </p>
+          </div>
+        </article>
+      </div>
+
+      <div class="timeline-continuation reveal">
+        <span class="continuation-line" aria-hidden="true"></span>
+        <p class="continuation-text">And somewhere between all these moments, I wrote this for you…</p>
+      </div>
+    </section>
+
+    <!-- Poetry Section -->
+    <section id="poetry" class="poetry-section" aria-label="Poem: Somewhere Along the Way">
+      <article class="parchment-letter reveal">
+        <header class="poem-header">
+          <p class="poem-eyebrow">A Poem Written For You</p>
+          <h2 class="poem-title">Somewhere Along the Way</h2>
+          <div class="poem-rule" aria-hidden="true">❦</div>
+        </header>
+
+        <div class="poem-stanzas">
+          <p class="stanza drop-cap reveal">
+            Somewhere between the hellos and goodnights,<br />
+            Between endless conversations and laughter at night,<br />
+            Between little jokes and words that would stay,<br />
+            You quietly became my favourite part of the day.
+          </p>
+
+          <p class="stanza reveal">
+            You became the name I hoped would appear,<br />
+            The voice I looked for, the one I held dear.<br />
+            Someone whose absence I somehow could feel,<br />
+            And whose simple presence made everything heal.
+          </p>
+
+          <p class="stanza reveal">
+            Now there's a little corner of every day,<br />
+            That belongs to you in its own quiet way.<br />
+            A moment that waits for a message or two,<br />
+            A thousand small thoughts that somehow lead to you.
+          </p>
+
+          <p class="stanza reveal">
+            I wonder how your day has been,<br />
+            What made you smile, what happened in between.<br />
+            And there's a comfort I cannot quite explain,<br />
+            In knowing I'll get to talk to you again.
+          </p>
+
+          <p class="stanza reveal">
+            Isn't it strange how the world works sometimes?<br />
+            How certain people find us without signs?<br />
+            Out of countless faces, conversations, and names,<br />
+            Somehow, one person just never feels the same.
+          </p>
+
+          <p class="stanza reveal">
+            You weren't someone I was waiting to find,<br />
+            Nor someone I'd imagined crossing my mind.<br />
+            You were simply a stranger I happened to meet,<br />
+            A beautiful coincidence, unplanned and sweet.
+          </p>
+
+          <p class="stanza reveal">
+            I never decided you'd become this dear,<br />
+            Or that I'd look forward to having you here.<br />
+            There was no moment, no grand declaration,<br />
+            Just little conversations and a growing connection.
+          </p>
+
+          <p class="stanza reveal">
+            Until one ordinary day, I came to realise,<br />
+            You had become someone I search for with my eyes.<br />
+            Someone whose messages brighten the blue,<br />
+            Someone whose little things matter too.
+          </p>
+
+          <p class="stanza reveal">
+            And perhaps that's the loveliest part of it all,<br />
+            How something so unexpected can mean so much after all.<br />
+            No promises made, no plans written through,<br />
+            Just life, in its own gentle way, leading me to you.
+          </p>
+
+          <p class="stanza reveal">
+            And if you ever wonder what you have come to be,<br />
+            You're a little piece of happiness in my everyday scenery.<br />
+            Not someone I planned to find along the way,<br />
+            But someone I'm quietly grateful came my way.
+          </p>
+        </div>
+
+        <footer class="poem-footer reveal">
+          <div class="poem-signature">Always yours,</div>
+          <p class="poem-date-note">Kept from 26 November &amp; beyond</p>
+        </footer>
+      </article>
+    </section>
+
+    <footer class="site-footer">
+      <button id="replay-envelope-btn" class="replay-btn" type="button">
+        Fold letter &amp; replay intro
+      </button>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
